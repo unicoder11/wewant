@@ -8,7 +8,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Participar — Compra coletiva WeWant">
   <meta property="og:description" content="Informe WhatsApp e quantidade. Sem pagamento nesta etapa.">
-  <meta property="og:image" content="https://wewant-blond.vercel.app/assets/oleo-soja.jpg">
+  <meta property="og:image" content="https://wewant-blond.vercel.app/assets/oleo-soja.jpg?v=2">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,80 +22,93 @@
       <a class="topbar-link" href="index.html">Voltar</a>
     </header>
 
-    <div class="form-card">
-      <h1 data-title>Quero participar da compra</h1>
-      <p class="lead" data-lead>Passo 1: WhatsApp e quantidade. Depois, dados do estabelecimento.</p>
+    <div class="form-card" data-form-card>
+      <div data-form-flow>
+        <h1 data-title>Quero participar da compra</h1>
+        <p class="lead" data-lead>Passo 1: WhatsApp e quantidade. Depois, dados do estabelecimento.</p>
 
-      <div class="form-steps" data-form-steps aria-hidden="false">
-        <span class="is-on" data-step-indicator="1">1 · Intenção</span>
-        <span data-step-indicator="2">2 · Estabelecimento</span>
+        <div class="form-steps" data-form-steps>
+          <span class="is-on" data-step-indicator="1">1 · Intenção</span>
+          <span data-step-indicator="2">2 · Estabelecimento</span>
+        </div>
+
+        <form id="intent-form" novalidate>
+          <input type="hidden" id="ref" name="ref" value="">
+
+          <div data-step="1" class="form-panel">
+            <div class="field">
+              <label for="name">Seu nome</label>
+              <input id="name" name="name" autocomplete="name" required placeholder="Nome completo">
+            </div>
+
+            <div class="field">
+              <label for="whatsapp">WhatsApp</label>
+              <input id="whatsapp" name="whatsapp" inputmode="tel" autocomplete="tel" required placeholder="(21) 99999-9999">
+            </div>
+
+            <div class="field">
+              <label for="quantity">Quantidade (litros)</label>
+              <input id="quantity" name="quantity" type="number" min="1" step="1" required placeholder="80">
+            </div>
+
+            <div class="field">
+              <label for="limitPrice">Preço-limite (R$/L)</label>
+              <input id="limitPrice" name="limitPrice" type="number" min="0" step="0.01" placeholder="6,20">
+              <span class="hint">Opcional. “Compro se o preço final for até este valor.”</span>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="button" data-next-step>Continuar</button>
+              <a class="btn btn-ghost" data-wa-fallback href="#" target="_blank" rel="noopener">Preferir WhatsApp direto</a>
+            </div>
+          </div>
+
+          <div data-step="2" class="form-panel" hidden>
+            <div class="step-summary" data-step-summary aria-live="polite"></div>
+
+            <div class="field">
+              <label for="cnpj">CNPJ</label>
+              <input id="cnpj" name="cnpj" inputmode="numeric" required placeholder="00.000.000/0000-00">
+              <span class="hint">Usamos só para confirmar o estabelecimento.</span>
+            </div>
+
+            <div class="field">
+              <label for="establishment">Nome do estabelecimento</label>
+              <input id="establishment" name="establishment" required placeholder="Ex.: Restaurante da Praça">
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="city">Cidade</label>
+                <input id="city" name="city" required placeholder="Rio de Janeiro">
+              </div>
+              <div class="field">
+                <label for="neighborhood">Bairro</label>
+                <input id="neighborhood" name="neighborhood" required placeholder="Copacabana">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="brands">Marcas aceitas</label>
+              <textarea id="brands" name="brands" rows="2" placeholder="Ex.: Vila Velha, Liza, ou qualquer marca"></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Enviar intenção</button>
+              <button class="btn btn-secondary" type="button" data-prev-step>Voltar</button>
+            </div>
+          </div>
+        </form>
       </div>
 
-      <form id="intent-form" novalidate>
-        <input type="hidden" id="ref" name="ref" value="">
-
-        <div data-step="1">
-          <div class="field">
-            <label for="name">Seu nome</label>
-            <input id="name" name="name" autocomplete="name" required placeholder="Nome completo">
-          </div>
-
-          <div class="field">
-            <label for="whatsapp">WhatsApp</label>
-            <input id="whatsapp" name="whatsapp" inputmode="tel" autocomplete="tel" required placeholder="(21) 99999-9999">
-          </div>
-
-          <div class="field">
-            <label for="quantity">Quantidade (litros)</label>
-            <input id="quantity" name="quantity" type="number" min="1" step="1" required placeholder="80">
-          </div>
-
-          <div class="field">
-            <label for="limitPrice">Preço-limite (R$/L)</label>
-            <input id="limitPrice" name="limitPrice" type="number" min="0" step="0.01" placeholder="6,20">
-            <span class="hint">Opcional. “Compro se o preço final for até este valor.”</span>
-          </div>
-
-          <div class="form-actions">
-            <button class="btn btn-primary" type="button" data-next-step>Continuar</button>
-            <a class="btn btn-ghost" data-wa-fallback href="#" target="_blank" rel="noopener">Preferir WhatsApp direto</a>
-          </div>
+      <div class="form-success" data-form-success hidden>
+        <h2>Intenção recebida</h2>
+        <p data-success-copy>Em breve falamos com você no WhatsApp para confirmar quantidade e próximos passos.</p>
+        <div class="form-actions">
+          <a class="btn btn-primary" href="index.html">Voltar à campanha</a>
+          <a class="btn btn-secondary" data-success-wa href="#" target="_blank" rel="noopener">Abrir WhatsApp</a>
         </div>
-
-        <div data-step="2" hidden>
-          <div class="field">
-            <label for="cnpj">CNPJ</label>
-            <input id="cnpj" name="cnpj" inputmode="numeric" required placeholder="00.000.000/0000-00">
-            <span class="hint">Usamos só para confirmar o estabelecimento.</span>
-          </div>
-
-          <div class="field">
-            <label for="establishment">Nome do estabelecimento</label>
-            <input id="establishment" name="establishment" required placeholder="Ex.: Restaurante da Praça">
-          </div>
-
-          <div class="field-row">
-            <div class="field">
-              <label for="city">Cidade</label>
-              <input id="city" name="city" required placeholder="Rio de Janeiro">
-            </div>
-            <div class="field">
-              <label for="neighborhood">Bairro</label>
-              <input id="neighborhood" name="neighborhood" required placeholder="Copacabana">
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="brands">Marcas aceitas</label>
-            <textarea id="brands" name="brands" rows="2" placeholder="Ex.: Vila Velha, Liza, ou qualquer marca"></textarea>
-          </div>
-
-          <div class="form-actions">
-            <button class="btn btn-primary" type="submit">Enviar intenção</button>
-            <button class="btn btn-secondary" type="button" data-prev-step>Voltar</button>
-          </div>
-        </div>
-      </form>
+      </div>
     </div>
 
     <div class="embed-wrap" data-embed>

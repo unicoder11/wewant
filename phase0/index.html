@@ -9,12 +9,12 @@
   <meta property="og:site_name" content="wewant">
   <meta property="og:title" content="Óleo de soja — Compra coletiva WeWant">
   <meta property="og:description" content="Preço coletivo a partir de R$ 6,50/L. Fecha em 09/12. Sem pagamento nesta etapa.">
-  <meta property="og:image" content="https://wewant-blond.vercel.app/assets/oleo-soja.jpg">
+  <meta property="og:image" content="https://wewant-blond.vercel.app/assets/oleo-soja.jpg?v=2">
   <meta property="og:locale" content="pt_BR">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Óleo de soja — Compra coletiva WeWant">
   <meta name="twitter:description" content="Preço coletivo a partir de R$ 6,50/L. Fecha em 09/12. Sem pagamento nesta etapa.">
-  <meta name="twitter:image" content="https://wewant-blond.vercel.app/assets/oleo-soja.jpg">
+  <meta name="twitter:image" content="https://wewant-blond.vercel.app/assets/oleo-soja.jpg?v=2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
@@ -24,18 +24,20 @@
   <div class="shell">
     <header class="topbar">
       <a class="brand" href="index.html" data-brand>wewant</a>
-      <a class="topbar-link" href="participar.html" data-join-href>Participar</a>
+      <a class="btn btn-topbar" data-join-href href="participar.html">Participar</a>
     </header>
 
     <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow" data-banner>Compra coletiva nacional</p>
-        <h1 data-title>Óleo de soja</h1>
-        <p class="lead" data-subtitle>Registre sua intenção. Se a faixa fechar, o preço vale para todos.</p>
-      </div>
+      <div class="hero-main">
+        <div class="hero-copy">
+          <p class="eyebrow" data-banner>Compra coletiva nacional</p>
+          <h1 data-title>Óleo de soja</h1>
+          <p class="lead" data-subtitle>Registre sua intenção. Se a faixa fechar, o preço vale para todos.</p>
+        </div>
 
-      <div class="hero-visual">
-        <img data-product-image src="assets/oleo-soja.jpg" alt="Óleo de soja em garrafas">
+        <div class="hero-visual">
+          <img data-product-image src="assets/oleo-soja.jpg?v=2" alt="Óleo de soja em garrafas" width="1280" height="720">
+        </div>
       </div>
 
       <div class="hero-actions">
@@ -44,17 +46,44 @@
             <span class="price-ref" data-price-ref>R$ 7,00 / litro</span>
             <div class="price-now" data-price-now>—</div>
           </div>
-          <p class="next-tier hero-urgency" data-next-tier></p>
+          <div class="hero-next">
+            <p class="next-tier hero-urgency" data-next-tier aria-live="polite"></p>
+            <div class="mini-progress" aria-hidden="true">
+              <div class="mini-progress-fill" data-next-fill></div>
+            </div>
+          </div>
         </div>
 
         <div class="cta-row cta-hero">
-          <a class="btn btn-primary" data-cta data-role="join" data-join-href href="participar.html">QUERO PARTICIPAR DA COMPRA</a>
+          <a class="btn btn-primary" data-cta data-role="join" data-join-href href="participar.html">Quero participar da compra</a>
           <a class="btn btn-ghost" data-wa-join href="#" target="_blank" rel="noopener">Falar no WhatsApp</a>
         </div>
       </div>
     </section>
 
-    <section class="section section-tight">
+    <section class="section section-steps">
+      <h2>Como funciona</h2>
+      <ol class="steps">
+        <li>
+          <strong>1. Registre</strong>
+          <span>Quanto quer comprar e até que preço.</span>
+        </li>
+        <li>
+          <strong>2. Somamos</strong>
+          <span>A demanda de todos os estabelecimentos.</span>
+        </li>
+        <li>
+          <strong>3. Indústria responde</strong>
+          <span>Condições por faixa de volume.</span>
+        </li>
+        <li>
+          <strong>4. Fecha para todos</strong>
+          <span>Se a faixa fechar, o preço vale para todos.</span>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section section-demand">
       <div class="desktop-split">
         <div>
           <h2>Demanda consolidada</h2>
@@ -80,7 +109,7 @@
         </div>
         <div>
           <p class="countdown-label" data-countdown-label>Fecha em 09/12 — depois desta data não entra mais demanda</p>
-          <div class="countdown" data-countdown>
+          <div class="countdown" data-countdown aria-live="polite">
             <div class="countdown-cell">
               <strong data-days>00</strong>
               <span>DIAS</span>
@@ -98,79 +127,65 @@
       </div>
     </section>
 
-    <section class="section">
-      <h2>Quem já entrou</h2>
-      <ul class="proof-list" data-social-proof></ul>
-    </section>
-
-    <section class="section">
-      <h2>Como funciona</h2>
-      <ol class="steps">
-        <li>
-          <strong>1. Registre</strong>
-          <span>Quanto quer comprar e até que preço.</span>
-        </li>
-        <li>
-          <strong>2. Somamos</strong>
-          <span>A demanda de todos os estabelecimentos.</span>
-        </li>
-        <li>
-          <strong>3. Indústria responde</strong>
-          <span>Condições por faixa de volume.</span>
-        </li>
-        <li>
-          <strong>4. Fecha para todos</strong>
-          <span>Se a faixa fechar, o preço vale para todos.</span>
-        </li>
-      </ol>
-    </section>
-
-    <section class="section">
+    <section class="section section-rules">
       <h2>Regras claras</h2>
       <ul class="rules" data-rules></ul>
     </section>
 
-    <section class="section">
-      <h2>Preço por faixa de volume</h2>
+    <section class="section section-pricing">
+      <h2>Seu pedido e o preço coletivo</h2>
+
+      <div class="ticket-box ticket-first">
+        <label class="ticket-label" for="ticket-liters">Seu pedido típico (litros)</label>
+        <input id="ticket-liters" type="number" min="1" step="1" data-ticket-liters value="80">
+        <p class="ticket-hint">Estimativa para o seu estabelecimento no preço coletivo atual.</p>
+      </div>
+
+      <div class="savings savings-ticket-first">
+        <div>
+          <span>Economia no seu pedido</span>
+          <strong data-savings-ticket>—</strong>
+        </div>
+        <div>
+          <span>Economia percentual</span>
+          <strong data-savings-pct>—</strong>
+        </div>
+      </div>
+
       <div class="price-row">
         <div>
           <div class="price-ref" data-price-ref-secondary>R$ 7,00 / litro</div>
           <div class="price-now" data-price-now-secondary>—</div>
         </div>
       </div>
-      <p class="volume-big" data-volume-big>—</p>
-      <div class="sim-label">
-        <span>Simule o crescimento da demanda</span>
-      </div>
-      <input type="range" data-sim-slider aria-label="Simular volume da campanha">
-      <div class="tiers" data-tiers></div>
-      <p class="next-tier" data-next-tier-secondary></p>
 
-      <div class="ticket-box">
-        <label class="ticket-label" for="ticket-liters">Seu pedido típico (litros)</label>
-        <input id="ticket-liters" type="number" min="1" step="1" data-ticket-liters value="80">
-        <p class="ticket-hint">Estimativa para o seu estabelecimento no preço coletivo atual.</p>
-      </div>
+      <details class="sim-details">
+        <summary>Simular volume da campanha</summary>
+        <p class="volume-big" data-volume-big>—</p>
+        <div class="sim-label">
+          <span>Arraste para ver o preço por faixa</span>
+        </div>
+        <input type="range" data-sim-slider aria-label="Simular volume da campanha">
+        <div class="tiers" data-tiers></div>
+        <p class="next-tier" data-next-tier-secondary aria-live="polite"></p>
+        <div class="savings">
+          <div class="savings-wide">
+            <span>Economia coletiva (campanha)</span>
+            <strong data-savings-collective>—</strong>
+          </div>
+        </div>
+      </details>
+    </section>
 
-      <div class="savings">
-        <div>
-          <span>Economia percentual</span>
-          <strong data-savings-pct>—</strong>
-        </div>
-        <div>
-          <span>Economia no seu pedido</span>
-          <strong data-savings-ticket>—</strong>
-        </div>
-        <div class="savings-wide">
-          <span>Economia coletiva (campanha)</span>
-          <strong data-savings-collective>—</strong>
-        </div>
-      </div>
+    <section class="section section-proof">
+      <h2>Exemplos de pedidos</h2>
+      <p class="section-note">Ilustrativos — volumes típicos de cozinha profissional.</p>
+      <ul class="proof-list" data-social-proof></ul>
     </section>
 
     <section class="section section-cta">
       <div class="cta-row">
-        <a class="btn btn-primary" data-cta data-role="join" data-join-href href="participar.html">QUERO PARTICIPAR DA COMPRA</a>
+        <a class="btn btn-primary" data-cta data-role="join" data-join-href href="participar.html">Quero participar da compra</a>
         <a class="btn btn-secondary" data-invite href="#">Convidar outro estabelecimento</a>
       </div>
     </section>
@@ -178,6 +193,10 @@
     <footer class="site">
       WeWant · Compra coletiva para restaurantes · Sem estoque e sem pagamento nesta etapa
     </footer>
+  </div>
+
+  <div class="sticky-cta" data-sticky-cta>
+    <a class="btn btn-primary" data-cta data-role="join" data-join-href href="participar.html">Quero participar da compra</a>
   </div>
 
   <script src="app.js"></script>

@@ -44,12 +44,13 @@
     if (!el) {
       el = document.createElement("div");
       el.className = "toast";
+      el.setAttribute("role", "status");
       document.body.appendChild(el);
     }
     el.textContent = message;
     el.classList.add("is-on");
     clearTimeout(showToast._t);
-    showToast._t = setTimeout(() => el.classList.remove("is-on"), 3200);
+    showToast._t = setTimeout(() => el.classList.remove("is-on"), 3600);
   }
 
   function renderCountdown(root, closesAt) {
@@ -75,7 +76,7 @@
 
   function renderTiers(container, tiers, volume) {
     if (!container) return;
-    const maxH = 120;
+    const maxH = 110;
     const maxVol = Math.max(...tiers.map((t) => t.minVolume));
     const active = priceAtVolume(tiers, volume);
 
@@ -137,13 +138,19 @@
   function updateEconomics(data, volume, ticketLiters) {
     const tier = priceAtVolume(data.tiers, volume);
     const next = nextTier(data.tiers, volume);
+    const prevFloor = [...data.tiers]
+      .reverse()
+      .find((t) => t.minVolume <= volume);
     const savingsPct =
       ((data.referencePriceCents - tier.unitPriceCents) /
         data.referencePriceCents) *
       100;
     const collective =
       ((data.referencePriceCents - tier.unitPriceCents) * volume) / 100;
-    const ticket = Math.max(1, Number(ticketLiters) || data.typicalOrderLiters || 80);
+    const ticket = Math.max(
+      1,
+      Number(ticketLiters) || data.typicalOrderLiters || 80
+    );
     const ticketSavings =
       ((data.referencePriceCents - tier.unitPriceCents) * ticket) / 100;
 
@@ -157,6 +164,18 @@
     setHtmlAll("[data-price-now-secondary]", priceHtml);
     setTextAll("[data-next-tier]", nextText);
     setTextAll("[data-next-tier-secondary]", nextText);
+
+    const nextFill = document.querySelector("[data-next-fill]");
+    if (nextFill) {
+      if (!next) {
+        nextFill.style.width = "100%";
+      } else {
+        const start = prevFloor ? prevFloor.minVolume : data.tiers[0].minVolume;
+        const span = Math.max(1, next.minVolume - start);
+        const p = Math.min(100, Math.max(0, ((volume - start) / span) * 100));
+        nextFill.style.width = `${p}%`;
+      }
+    }
 
     const volumeBig = document.querySelector("[data-volume-big]");
     const pctEl = document.querySelector("[data-savings-pct]");
@@ -193,6 +212,26 @@
     renderTiers(document.querySelector("[data-tiers]"), data.tiers, volume);
   }
 
+  function wireStickyCta() {
+    const sticky = document.querySelector("[data-sticky-cta]");
+    const heroCta = document.querySelector(".cta-hero");
+    if (!sticky || !heroCta) return;
+
+    const sync = () => {
+      if (window.matchMedia("(min-width: 880px)").matches) {
+        sticky.classList.remove("is-on");
+        return;
+      }
+      const rect = heroCta.getBoundingClientRect();
+      const past = rect.bottom < 12;
+      sticky.classList.toggle("is-on", past);
+    };
+
+    sync();
+    window.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
+  }
+
   function wireLanding(data) {
     document.title = `${data.brand} — ${data.title}`;
 
@@ -217,14 +256,29 @@
     setTextAll("[data-price-ref-secondary]", refText);
 
     document.querySelectorAll("[data-cta]").forEach((el) => {
-      if ((el.tagName === "A" || el.tagName === "BUTTON") && el.dataset.role === "join") {
-        el.textContent = data.cta.toUpperCase();
+      if (
+        (el.tagName === "A" || el.tagName === "BUTTON") &&
+        el.dataset.role === "join"
+      ) {
+        el.textContent = data.cta;
       }
     });
 
     if (countdownLabel) countdownLabel.textContent = data.countdownLabel;
 
-    renderSocialProof(document.querySelector("[data-social-proof]"), data.socialProof);
+    const proofTitle = document.querySelector(".section-proof h2");
+    const proofNote = document.querySelector(".section-proof .section-note");
+    if (proofTitle && data.socialProofLabel) {
+      proofTitle.textContent = data.socialProofLabel;
+    }
+    if (proofNote && data.socialProofNote) {
+      proofNote.textContent = data.socialProofNote;
+    }
+
+    renderSocialProof(
+      document.querySelector("[data-social-proof]"),
+      data.socialProof
+    );
     renderRules(document.querySelector("[data-rules]"), data.rules);
 
     let volume = data.volume;
@@ -288,6 +342,8 @@
         window.open(whatsappUrl(data.whatsapp.number, text), "_blank");
       });
     }
+
+    wireStickyCta();
   }
 
   function onlyDigits(v) {
@@ -317,11 +373,44 @@
 
   function setFormStep(step) {
     document.querySelectorAll("[data-step]").forEach((panel) => {
-      panel.hidden = panel.dataset.step !== String(step);
+      const on = panel.dataset.step === String(step);
+      panel.hidden = !on;
+      if (on) {
+        panel.classList.remove("form-panel");
+        void panel.offsetWidth;
+        panel.classList.add("form-panel");
+      }
     });
     document.querySelectorAll("[data-step-indicator]").forEach((el) => {
       el.classList.toggle("is-on", el.dataset.stepIndicator === String(step));
     });
+  }
+
+  function updateStepSummary(form) {
+    const summary = document.querySelector("[data-step-summary]");
+    if (!summary || !form) return;
+    const qty = form.quantity.value || "—";
+    const phone = form.whatsapp.value || "—";
+    const name = form.name.value.trim() || "—";
+    summary.textContent = `${name} · ${qty} L · ${phone}`;
+  }
+
+  function showFormSuccess(data, payload) {
+    const flow = document.querySelector("[data-form-flow]");
+    const success = document.querySelector("[data-form-success]");
+    const copy = document.querySelector("[data-success-copy]");
+    const wa = document.querySelector("[data-success-wa]");
+    if (flow) flow.hidden = true;
+    if (success) success.hidden = false;
+    if (copy) {
+      copy.textContent = `Recebemos ${payload.quantity} L de ${payload.establishment}. Em breve falamos no WhatsApp ${payload.whatsapp} para confirmar.`;
+    }
+    if (wa) {
+      wa.href = whatsappUrl(
+        data.whatsapp.number,
+        `${data.whatsapp.joinText}\n\nJá enviei minha intenção (${payload.quantity} L).`
+      );
+    }
   }
 
   function wireForm(data) {
@@ -365,6 +454,7 @@
         showToast("Informe a quantidade desejada.");
         return;
       }
+      updateStepSummary(form);
       setFormStep(2);
       form.cnpj?.focus();
     });
@@ -381,12 +471,21 @@
       if (iframe) iframe.src = embed;
       if (form) form.hidden = true;
       document.querySelector("[data-form-steps]")?.setAttribute("hidden", "");
+      document.querySelector("[data-form-flow] .lead")?.setAttribute("hidden", "");
     }
 
     const waFallback = document.querySelector("[data-wa-fallback]");
     if (waFallback) {
       waFallback.href = whatsappUrl(data.whatsapp.number, data.whatsapp.joinText);
     }
+
+    const finish = (payload) => {
+      showFormSuccess(data, {
+        ...payload,
+        whatsapp: maskPhone(payload.whatsapp),
+      });
+      showToast("Intenção enviada. Em breve falamos no WhatsApp.");
+    };
 
     form?.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -430,10 +529,7 @@
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload),
         }).catch(() => {});
-        showToast("Intenção enviada. Em breve falamos no WhatsApp.");
-        form.reset();
-        if (refInput) refInput.value = ref;
-        setFormStep(1);
+        finish(payload);
         return;
       }
 
@@ -460,10 +556,7 @@
         fetch(action, { method: "POST", mode: "no-cors", body: fd }).catch(
           () => {}
         );
-        showToast("Intenção enviada. Em breve falamos no WhatsApp.");
-        form.reset();
-        if (refInput) refInput.value = ref;
-        setFormStep(1);
+        finish(payload);
         return;
       }
 
@@ -485,7 +578,7 @@
         .join("\n");
 
       window.open(whatsappUrl(data.whatsapp.number, msg), "_blank");
-      showToast("Abrindo WhatsApp com seus dados.");
+      finish(payload);
     });
   }
 
