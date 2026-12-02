@@ -322,6 +322,20 @@
         return;
       }
 
+      const appsScriptUrl = data.googleForm?.appsScriptUrl;
+      if (appsScriptUrl) {
+        fetch(appsScriptUrl, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload),
+        }).catch(() => {});
+        showToast("Intenção enviada. Já está na planilha.");
+        form.reset();
+        if (refInput) refInput.value = ref;
+        return;
+      }
+
       const ids = data.googleForm?.entryIds || {};
       const action = data.googleForm?.actionUrl;
 
@@ -345,7 +359,7 @@
         fetch(action, { method: "POST", mode: "no-cors", body: fd }).catch(
           () => {}
         );
-        showToast("Intenção enviada. Vamos falar com você no WhatsApp.");
+        showToast("Intenção enviada. Já está na planilha.");
         form.reset();
         if (refInput) refInput.value = ref;
         return;

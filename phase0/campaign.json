@@ -29,6 +29,7 @@
     "inviteText": "Estou na compra coletiva de óleo de soja da WeWant. Quanto mais volume, menor o preço. Entra comigo:"
   },
   "googleForm": {
+    "appsScriptUrl": "https://script.google.com/macros/s/AKfycbzcH2m2lx75yFtmehWDvdAwiReKPcrXLPPGfOHxY-H2MtQkzbFCk09y26JIp2bqJ9j_/exec",
     "actionUrl": "",
     "embedUrl": "",
     "entryIds": {
