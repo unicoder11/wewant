@@ -197,14 +197,14 @@
     document.title = `${data.brand} — ${data.title}`;
 
     const brand = document.querySelector("[data-brand]");
-    const brandDisplay = document.querySelector("[data-brand-display]");
+    const banner = document.querySelector("[data-banner]");
     const title = document.querySelector("[data-title]");
     const subtitle = document.querySelector("[data-subtitle]");
     const img = document.querySelector("[data-product-image]");
     const countdownLabel = document.querySelector("[data-countdown-label]");
 
     if (brand) brand.innerHTML = brandHtml(data.brand);
-    if (brandDisplay) brandDisplay.innerHTML = brandHtml(data.brand);
+    if (banner) banner.textContent = data.banner;
     if (title) title.textContent = data.title;
     if (subtitle) subtitle.textContent = data.subtitle;
     if (img) {

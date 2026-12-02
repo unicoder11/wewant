@@ -62,19 +62,14 @@ a {
 .brand {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.55rem;
+  font-size: 1.75rem;
   letter-spacing: -0.03em;
   color: var(--ink);
   text-decoration: none;
 }
 
-.brand span,
-.brand-lockup span {
+.brand span {
   color: var(--green);
-}
-
-.brand-hero {
-  font-size: 1.2rem;
 }
 
 .topbar-link {
@@ -85,35 +80,41 @@ a {
 }
 
 .hero {
-  padding: 4px 0 0;
+  padding: 8px 0 0;
 }
 
-.brand-lockup {
-  margin: 0 20px 6px;
-  font-family: var(--font-display);
+.hero-copy {
+  margin: 0 20px 18px;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  font-size: 0.72rem;
   font-weight: 700;
-  font-size: clamp(2.4rem, 10vw, 3.1rem);
-  letter-spacing: -0.04em;
-  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
 .hero h1 {
-  margin: 0 20px 8px;
+  margin: 0 0 10px;
   font-family: var(--font-display);
-  font-size: clamp(1.45rem, 5.2vw, 1.85rem);
-  line-height: 1.2;
-  letter-spacing: -0.03em;
+  font-size: clamp(2rem, 8vw, 2.55rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
 }
 
 .hero .lead {
-  margin: 0 20px 16px;
+  margin: 0;
   color: var(--muted);
-  font-size: 0.98rem;
+  font-size: 1rem;
+  line-height: 1.45;
+  max-width: 34ch;
 }
 
 .hero-visual {
   position: relative;
-  margin: 0 0 16px;
+  margin: 0 0 18px;
   overflow: hidden;
   min-height: 220px;
   background: #dfe8e2;
@@ -127,8 +128,14 @@ a {
   object-position: center 35%;
 }
 
+.hero-actions {
+  margin: 0 20px;
+  display: grid;
+  gap: 12px;
+}
+
 .hero-offer {
-  margin: 0 20px 14px;
+  margin: 0;
   padding: 14px 16px;
   background: var(--white);
   border: 1px solid var(--line);
@@ -144,15 +151,17 @@ a {
 .hero-urgency {
   margin: 10px 0 0;
   color: var(--green-deep);
+  font-size: 0.9rem;
+  line-height: 1.35;
 }
 
 .cta-row {
   display: grid;
-  gap: 10px;
+  gap: 8px;
 }
 
 .cta-hero {
-  margin: 0 20px;
+  margin: 0;
 }
 
 .btn {
@@ -707,29 +716,22 @@ footer.site {
     padding-inline: 24px;
   }
 
-  .brand-lockup,
-  .hero h1,
-  .hero .lead,
-  .hero-offer,
-  .cta-hero,
   .section {
     padding-inline: 24px;
   }
 
-  .brand-lockup {
+  .hero-copy,
+  .hero-actions {
     margin-inline: 24px;
-    font-size: 3.4rem;
   }
 
   .hero h1 {
-    margin-inline: 24px;
-    max-width: 18ch;
-    font-size: 2.1rem;
+    font-size: 3rem;
   }
 
   .hero .lead {
-    margin-inline: 24px;
     max-width: 42ch;
+    font-size: 1.05rem;
   }
 
   .hero-visual {
@@ -746,12 +748,10 @@ footer.site {
     grid-template-columns: auto 1fr;
     gap: 18px;
     align-items: end;
-    margin-inline: 24px;
   }
 
   .cta-hero {
     max-width: 420px;
-    margin-inline: 24px;
   }
 
   .desktop-split {
