@@ -1,0 +1,2 @@
+timestamp,nome,whatsapp,cnpj,estabelecimento,cidade,bairro,quantidade_litros,preco_limite_reais,marcas_aceitas,ref_convite,status,cnpj_verificado,proposta_aceitavel,pedido_confirmado_litros,pedido_entregue,preco_final_reais,economia_reais,notas_industria,notas_internas
+2026-12-02T10:00:00-03:00,Exemplo Silva,11999990000,12345678000199,Restaurante Exemplo,São Paulo,Pinheiros,80,6.20,Vila Velha; Liza,,novo,nao,sim,,,,"Aguardando verificação de CNPJ",

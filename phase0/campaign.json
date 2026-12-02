@@ -1,0 +1,52 @@
+{
+  "brand": "wewant",
+  "tagline": "Quanto mais compramos, menos pagamos",
+  "banner": "Campanha de compra coletiva",
+  "title": "Óleo de soja — Compra nacional",
+  "subtitle": "Registre sua intenção de compra. Quanto mais volume, menor o preço para todos.",
+  "productImage": "assets/oleo-soja.jpg",
+  "unit": "L",
+  "unitLabel": "litros",
+  "referencePriceCents": 700,
+  "volume": 87450,
+  "establishments": 1247,
+  "goal": 100000,
+  "closesAt": "2026-12-09T18:00:00-03:00",
+  "countdownLabel": "Encerramento da concentração de demanda",
+  "cta": "Quero participar da compra",
+  "disclaimer": "Fase 0 — validação conceitual. Cadastro sem compromisso de pagamento até a confirmação da proposta.",
+  "tiers": [
+    { "minVolume": 20000, "unitPriceCents": 650 },
+    { "minVolume": 100000, "unitPriceCents": 610 },
+    { "minVolume": 250000, "unitPriceCents": 580 },
+    { "minVolume": 500000, "unitPriceCents": 550 },
+    { "minVolume": 500001, "unitPriceCents": 520, "label": "+500 mil" }
+  ],
+  "tierRule": "from",
+  "whatsapp": {
+    "number": "5500000000000",
+    "joinText": "Olá! Quero participar da compra coletiva de óleo de soja na WeWant.",
+    "inviteText": "Estou na compra coletiva de óleo de soja da WeWant. Quanto mais volume, menor o preço. Entra comigo:"
+  },
+  "googleForm": {
+    "actionUrl": "",
+    "embedUrl": "",
+    "entryIds": {
+      "name": "",
+      "whatsapp": "",
+      "cnpj": "",
+      "establishment": "",
+      "city": "",
+      "neighborhood": "",
+      "quantity": "",
+      "limitPrice": "",
+      "brands": "",
+      "ref": ""
+    }
+  },
+  "successCriteria": {
+    "verifiedCnpjs": 150,
+    "minDiscountPercent": 8,
+    "intentToDeliveryPercent": 60
+  }
+}

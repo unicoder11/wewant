@@ -1,0 +1,9 @@
+{
+  "name": "wewant",
+  "private": true,
+  "description": "WeWant — fase 0 landing (static)",
+  "scripts": {
+    "build": "rm -rf public && mkdir -p public/assets && cp phase0/index.html phase0/participar.html phase0/styles.css phase0/app.js phase0/campaign.json public/ && cp -R phase0/assets/. public/assets/",
+    "dev": "python3 -m http.server 8765 --directory phase0 --bind 127.0.0.1"
+  }
+}

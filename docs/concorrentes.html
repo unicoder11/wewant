@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>WeWant — 5. Concorrentes e negócios similares</title>
+<style>
+  @page {
+    size: A4 landscape;
+    margin: 14mm 12mm 16mm 12mm;
+  }
+  :root {
+    --ink: #1a1f1c;
+    --muted: #5a645e;
+    --line: #d7ddd8;
+    --brand: #1f7a4c;
+    --brand-soft: #e8f5ee;
+    --head: #f4f7f5;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 2px solid var(--brand);
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+  }
+  header .brand {
+    font-size: 22pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: -0.02em;
+  }
+  header .meta {
+    text-align: right;
+    color: var(--muted);
+    font-size: 9pt;
+  }
+  h1 {
+    font-size: 16pt;
+    margin: 0 0 6px;
+    color: var(--ink);
+  }
+  h2 {
+    font-size: 12pt;
+    margin: 22px 0 10px;
+    color: var(--brand);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 4px;
+  }
+  p { margin: 0 0 10px; }
+  .lead {
+    color: var(--muted);
+    max-width: 95%;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0 0 8px;
+    font-size: 8.4pt;
+    page-break-inside: auto;
+  }
+  thead { display: table-header-group; }
+  tr { page-break-inside: avoid; page-break-after: auto; }
+  th, td {
+    border: 1px solid var(--line);
+    padding: 6px 7px;
+    vertical-align: top;
+    text-align: left;
+  }
+  th {
+    background: var(--head);
+    color: #243028;
+    font-weight: 650;
+  }
+  td strong { color: var(--ink); }
+  .narrow th:nth-child(1),
+  .narrow td:nth-child(1) { width: 16%; }
+  .narrow th:nth-child(2),
+  .narrow td:nth-child(2) { width: 42%; }
+  .narrow th:nth-child(3),
+  .narrow td:nth-child(3) { width: 42%; }
+  .map {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    margin-top: 8px;
+    page-break-inside: avoid;
+  }
+  .map img {
+    width: 58%;
+    max-width: 620px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+  .map .note {
+    flex: 1;
+    background: var(--brand-soft);
+    border-left: 4px solid var(--brand);
+    padding: 12px 14px;
+    font-size: 10pt;
+  }
+  .map .note strong { display: block; margin-bottom: 6px; color: var(--brand); }
+  footer {
+    margin-top: 18px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 8pt;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="brand">WeWant</div>
+      <h1>5. Concorrentes e negócios similares</h1>
+    </div>
+    <div class="meta">
+      Extrato do overview.md<br>
+      2 de dezembro de 2026
+    </div>
+  </header>
+
+  <p class="lead">
+    Mapeamento de players que disputam o mesmo comprador (bares e restaurantes),
+    de quem saiu do jogo, de referências internacionais e da leitura de
+    posicionamento frente à WeWant. Números conforme fontes públicas citadas no overview.
+  </p>
+
+  <h2>5.1 Brasil: quem disputa o mesmo comprador</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Empresa</th>
+        <th>Modelo</th>
+        <th>Quem paga</th>
+        <th>Números públicos</th>
+        <th>Diferença para a WeWant</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Clube de Compra</strong> (Recife)</td>
+        <td>Compra coletiva para food service com catálogo de preços negociados; central de compras oficial da Abrasel PE</td>
+        <td>Gratuito para o restaurante</td>
+        <td>1.558 clientes, 18 fornecedores, 454 produtos, 1.162 pedidos por mês</td>
+        <td>Fornecedores são distribuidoras e atacados, não a indústria. Preço fixo de catálogo, sem campanha, prazo ou faixas. Atuação restrita à região metropolitana do Recife.</td>
+      </tr>
+      <tr>
+        <td><strong>Dois Lugares</strong></td>
+        <td>Central de compras direto da indústria, discurso de eliminar o atravessador</td>
+        <td>Comissão da indústria; gratuito para o restaurante</td>
+        <td>Sem números divulgados; o site informa que a plataforma está em desenvolvimento e opera por formulários</td>
+        <td>Posicionamento mais próximo do nosso, porém com catálogo de preços negociados e confronto aberto com distribuidores.</td>
+      </tr>
+      <tr>
+        <td><strong>Foozi</strong></td>
+        <td>Departamento de compras terceirizado com IA no WhatsApp; faz cotações e negociações coletivas</td>
+        <td>Assinatura mensal do restaurante</td>
+        <td>Mais de 900 restaurantes em 19 estados, R$ 400 milhões em compras sob gestão, 11 mil fornecedores, R$ 5,6 milhões de pré-seed (novembro de 2026)</td>
+        <td>Agente do comprador, pedido a pedido. Não expõe a demanda consolidada à indústria e cobra do restaurante.</td>
+      </tr>
+      <tr>
+        <td><strong>Cayena</strong></td>
+        <td>Marketplace de atacado para food service, com crédito e pagamento garantido ao fornecedor</td>
+        <td>Comissão do fornecedor</td>
+        <td>Mais de 30 mil estabelecimentos, mais de 150 fornecedores, mais de R$ 1 bilhão em vendas anualizadas, R$ 300 milhões captados em 2024</td>
+        <td>Catálogo e entrega no dia seguinte. Resolve a compra diária, não a negociação por volume. Já fala em vender dados à indústria.</td>
+      </tr>
+      <tr>
+        <td><strong>VMarket, ForneceAí, Econocompras, Club da Cotação</strong></td>
+        <td>Ferramentas de cotação e pedido entre restaurante e fornecedores</td>
+        <td>Assinatura ou planos</td>
+        <td>VMarket: mais de 1.200 empresas</td>
+        <td>Otimizam a cotação individual. Não agregam demanda entre empresas diferentes.</td>
+      </tr>
+      <tr>
+        <td><strong>BEES</strong> (Ambev)</td>
+        <td>Canal direto da indústria, com marketplace de terceiros</td>
+        <td>Indústria</td>
+        <td>Mais de 1 milhão de pontos de venda; GMV do marketplace crescendo acima de 80% ao ano em 2026</td>
+        <td>Pertence a uma indústria. Prova que o pequeno estabelecimento compra direto pelo celular.</td>
+      </tr>
+      <tr>
+        <td><strong>Compra Agora</strong> (origem Unilever)</td>
+        <td>Marketplace entre indústrias e pequeno varejo</td>
+        <td>Indústria</td>
+        <td>530 mil cadastrados, 140 mil ativos, 30 indústrias, R$ 6 bilhões movimentados em 2024</td>
+        <td>Foco em mercadinhos, não em restaurantes. Preço de tabela, sem agregação por campanha.</td>
+      </tr>
+      <tr>
+        <td><strong>Centrais de associações</strong> (Abrasel regionais, sindicatos)</td>
+        <td>Convênios e negociações coletivas para associados</td>
+        <td>Associação ou parceiro</td>
+        <td>Abrasel PE: mais de 1.000 associados em 35 municípios</td>
+        <td>Canal de aquisição natural para nós, mais do que concorrente.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>5.2 Brasil: quem saiu do jogo</h2>
+  <table class="narrow">
+    <thead>
+      <tr>
+        <th>Empresa</th>
+        <th>O que fazia</th>
+        <th>O que aconteceu</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Pantore</strong></td>
+        <td>Compra coletiva para restaurantes (2020 a 2023), comprando em atacarejos e prometendo conexão futura com a indústria. Chegou a mais de 6 mil estabelecimentos.</td>
+        <td>Pivotou para crédito (Pantore Pay) em 2023. Os fundadores concluíram que a dor principal era capital de giro e que a aquisição 100% digital não convertia.</td>
+      </tr>
+      <tr>
+        <td><strong>Frubana</strong></td>
+        <td>Atacado digital com estoque, centros de distribuição e frota próprios. Captou US$ 271 milhões.</td>
+        <td>Encerrou a operação no Brasil em 30 de julho de 2025, depois de sair de México e Colômbia.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>5.3 Internacional</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Empresa</th>
+        <th>País</th>
+        <th>Modelo</th>
+        <th>O que aprender</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Buyers Edge Platform / Dining Alliance</strong></td>
+        <td>EUA</td>
+        <td>GPO: contratos com mais de 350 fabricantes e 175 mil itens; o restaurante continua comprando do distribuidor atual e recebe cashback trimestral</td>
+        <td>Gratuito para o restaurante, pago pela indústria, sem tocar na logística. Ponto fraco: rebate chega meses depois e o preço na nota não muda.</td>
+      </tr>
+      <tr>
+        <td><strong>Entegra</strong> (Sodexo)</td>
+        <td>Global</td>
+        <td>GPO com US$ 50 bilhões de poder de compra e mais de 2.700 fornecedores contratados</td>
+        <td>Escala de compra emprestada de um grande operador.</td>
+      </tr>
+      <tr>
+        <td><strong>KASO</strong></td>
+        <td>Emirados Árabes</td>
+        <td>Plataforma de pedidos com demanda agrupada de mais de 5.000 restaurantes, economia de até 20% e crédito</td>
+        <td>Combina agregação, pedido e crédito; cobra assinatura por unidade.</td>
+      </tr>
+      <tr>
+        <td><strong>Bazaro</strong></td>
+        <td>Europa</td>
+        <td>Pedidos de vários estabelecimentos agrupados para destravar preço de palete</td>
+        <td>Mecânica de faixa automática mais próxima da nossa, em escala pequena.</td>
+      </tr>
+      <tr>
+        <td><strong>Groundley</strong></td>
+        <td>Países nórdicos</td>
+        <td>Agrega volume de pequenas e médias empresas; fornecedor define faixas contra volume agregado. Fora de alimentos</td>
+        <td>Discurso para o fornecedor: "um contrato, todos os compradores, sem custo de venda".</td>
+      </tr>
+      <tr>
+        <td><strong>GASTORO</strong></td>
+        <td>Alemanha</td>
+        <td>Marketplace de gastronomia com pedidos em grupo como recurso</td>
+        <td>Compra em grupo como funcionalidade, não como modelo.</td>
+      </tr>
+      <tr>
+        <td><strong>ChefMod</strong></td>
+        <td>EUA</td>
+        <td>Rede de compras com preço negociado mais software de contas a pagar</td>
+        <td>Monetiza o restaurante por unidade.</td>
+      </tr>
+      <tr>
+        <td><strong>Choco, Pepper</strong></td>
+        <td>Europa e EUA</td>
+        <td>Começaram como aplicativo de pedido do restaurante e migraram para software de pedidos para distribuidores</td>
+        <td>O valor capturável migrou para o lado do fornecedor.</td>
+      </tr>
+      <tr>
+        <td><strong>Pinduoduo</strong></td>
+        <td>China</td>
+        <td>Compra em equipe e modelo consumidor-para-fabricante: a demanda agregada orienta a produção</td>
+        <td>Referência conceitual direta: convite social embutido na compra e dados de demanda devolvidos ao fabricante.</td>
+      </tr>
+      <tr>
+        <td><strong>Mercata, MobShop</strong></td>
+        <td>EUA (1999 a 2001)</td>
+        <td>Pioneiros de compra coletiva online</td>
+        <td>Quebraram. Ver seção 6 do overview (lições de quem já tentou).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>5.4 Leitura do mapa</h2>
+  <div class="map">
+    <img src="mapa-posicionamento.png" alt="Mapa de posicionamento WeWant vs concorrentes">
+    <div class="note">
+      <strong>Espaço aberto</strong>
+      O quadrante “demanda antes da oferta, direto com a indústria” está vazio no Brasil.
+      Os vizinhos mais próximos são a <strong>Dois Lugares</strong> (mesma contraparte, mecânica diferente)
+      e o <strong>Clube de Compra</strong> (mesmo discurso coletivo, contraparte diferente).
+    </div>
+  </div>
+
+  <footer>
+    WeWant — extrato da seção 5 do overview.md. Fontes públicas consultadas em 2 de dezembro de 2026.
+  </footer>
+</body>
+</html>
