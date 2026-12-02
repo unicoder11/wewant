@@ -14,7 +14,7 @@
   "closesAt": "2026-12-09T18:00:00-03:00",
   "countdownLabel": "Encerramento da concentração de demanda",
   "cta": "Quero participar da compra",
-  "disclaimer": "Fase 0 — validação conceitual. Cadastro sem compromisso de pagamento até a confirmação da proposta.",
+  "disclaimer": "",
   "tiers": [
     { "minVolume": 20000, "unitPriceCents": 650 },
     { "minVolume": 100000, "unitPriceCents": 610 },

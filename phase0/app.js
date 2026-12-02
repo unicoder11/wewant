@@ -176,7 +176,10 @@
         if (el.dataset.role === "join") el.textContent = data.cta.toUpperCase();
       }
     });
-    if (disclaimer) disclaimer.textContent = data.disclaimer;
+    if (disclaimer) {
+      disclaimer.textContent = data.disclaimer || "";
+      disclaimer.hidden = !data.disclaimer;
+    }
     if (countdownLabel) countdownLabel.textContent = data.countdownLabel;
 
     let volume = data.volume;
