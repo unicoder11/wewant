@@ -3,7 +3,7 @@
   "tagline": "Quanto mais compramos, menos pagamos",
   "banner": "Campanha de compra coletiva",
   "title": "Óleo de soja — Compra nacional",
-  "subtitle": "Registre sua intenção de compra. Quanto mais volume, menor o preço para todos.",
+  "subtitle": "Registre sua intenção. Se a faixa fechar, o preço vale para todos.",
   "productImage": "assets/oleo-soja.jpg",
   "unit": "L",
   "unitLabel": "litros",
@@ -12,9 +12,10 @@
   "establishments": 1247,
   "goal": 100000,
   "closesAt": "2026-12-09T18:00:00-03:00",
-  "countdownLabel": "Encerramento da concentração de demanda",
+  "countdownLabel": "Fecha em 09/12 — depois desta data não entra mais demanda",
   "cta": "Quero participar da compra",
   "disclaimer": "",
+  "typicalOrderLiters": 80,
   "tiers": [
     { "minVolume": 20000, "unitPriceCents": 650 },
     { "minVolume": 100000, "unitPriceCents": 610 },
@@ -23,6 +24,17 @@
     { "minVolume": 500001, "unitPriceCents": 520, "label": "+500 mil" }
   ],
   "tierRule": "from",
+  "socialProof": [
+    { "name": "Restaurante da Praça", "city": "RJ", "qty": 80 },
+    { "name": "Cantina do Porto", "city": "Niterói", "qty": 120 },
+    { "name": "Burger House Copa", "city": "RJ", "qty": 60 },
+    { "name": "Padaria Central", "city": "Duque de Caxias", "qty": 100 }
+  ],
+  "rules": [
+    "Sem pagamento e sem estoque nesta etapa — só intenção de compra.",
+    "Se a faixa de volume não fechar, a condição não vale e ninguém é cobrado.",
+    "Confirmação final de quantidade e entrega combinada por WhatsApp antes do pedido."
+  ],
   "whatsapp": {
     "number": "5521979655129",
     "joinText": "Olá! Quero participar da compra coletiva de óleo de soja na WeWant.",

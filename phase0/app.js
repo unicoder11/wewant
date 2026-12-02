@@ -35,6 +35,10 @@
     return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
   }
 
+  function brandHtml(name) {
+    return String(name || "wewant").replace(/want$/i, "<span>want</span>");
+  }
+
   function showToast(message) {
     let el = document.querySelector(".toast");
     if (!el) {
@@ -49,6 +53,7 @@
   }
 
   function renderCountdown(root, closesAt) {
+    if (!root) return;
     const days = root.querySelector("[data-days]");
     const hours = root.querySelector("[data-hours]");
     const minutes = root.querySelector("[data-minutes]");
@@ -84,10 +89,7 @@
             : fmtNumber(t.minVolume));
         const isActive = t.minVolume === active.minVolume;
         return `<div class="tier${isActive ? " is-active" : ""}">
-          <div class="tier-price">${fmtMoney(t.unitPriceCents).replace(
-            "R$",
-            "R$"
-          )}</div>
+          <div class="tier-price">${fmtMoney(t.unitPriceCents)}</div>
           <div class="tier-bar" style="height:${h}px"></div>
           <div class="tier-vol">${label}</div>
         </div>`;
@@ -95,7 +97,44 @@
       .join("");
   }
 
-  function updateEconomics(data, volume) {
+  function renderSocialProof(container, items) {
+    if (!container) return;
+    if (!items?.length) {
+      container.closest("section")?.setAttribute("hidden", "");
+      return;
+    }
+    container.innerHTML = items
+      .map(
+        (item) => `<li>
+          <strong>${item.name}${item.city ? ` · ${item.city}` : ""}</strong>
+          <span>${fmtNumber(item.qty)} L</span>
+        </li>`
+      )
+      .join("");
+  }
+
+  function renderRules(container, rules) {
+    if (!container) return;
+    if (!rules?.length) {
+      container.closest("section")?.setAttribute("hidden", "");
+      return;
+    }
+    container.innerHTML = rules.map((r) => `<li>${r}</li>`).join("");
+  }
+
+  function setTextAll(selector, text) {
+    document.querySelectorAll(selector).forEach((el) => {
+      el.textContent = text;
+    });
+  }
+
+  function setHtmlAll(selector, html) {
+    document.querySelectorAll(selector).forEach((el) => {
+      el.innerHTML = html;
+    });
+  }
+
+  function updateEconomics(data, volume, ticketLiters) {
     const tier = priceAtVolume(data.tiers, volume);
     const next = nextTier(data.tiers, volume);
     const savingsPct =
@@ -104,29 +143,35 @@
       100;
     const collective =
       ((data.referencePriceCents - tier.unitPriceCents) * volume) / 100;
+    const ticket = Math.max(1, Number(ticketLiters) || data.typicalOrderLiters || 80);
+    const ticketSavings =
+      ((data.referencePriceCents - tier.unitPriceCents) * ticket) / 100;
 
-    const priceNow = document.querySelector("[data-price-now]");
+    const nextText = next
+      ? `Faltam ${fmtNumber(next.minVolume - volume)} ${data.unitLabel} para o próximo desconto`
+      : "Melhor faixa da tabela atingida.";
+
+    const priceHtml = `${fmtMoney(tier.unitPriceCents)}<small>Preço coletivo por ${data.unit === "L" ? "litro" : "unidade"}</small>`;
+
+    setHtmlAll("[data-price-now]", priceHtml);
+    setHtmlAll("[data-price-now-secondary]", priceHtml);
+    setTextAll("[data-next-tier]", nextText);
+    setTextAll("[data-next-tier-secondary]", nextText);
+
     const volumeBig = document.querySelector("[data-volume-big]");
-    const nextEl = document.querySelector("[data-next-tier]");
     const pctEl = document.querySelector("[data-savings-pct]");
     const colEl = document.querySelector("[data-savings-collective]");
+    const ticketEl = document.querySelector("[data-savings-ticket]");
     const fill = document.querySelector("[data-progress-fill]");
     const pctGoal = document.querySelector("[data-progress-pct]");
     const goalMeta = document.querySelector("[data-goal]");
     const demand = document.querySelector("[data-demand]");
     const establishments = document.querySelector("[data-establishments]");
 
-    if (priceNow) {
-      priceNow.innerHTML = `${fmtMoney(tier.unitPriceCents)}<small>Preço coletivo por ${data.unit === "L" ? "litro" : "unidade"}</small>`;
-    }
     if (volumeBig) volumeBig.textContent = fmtLiters(volume, data.unitLabel);
-    if (nextEl) {
-      nextEl.textContent = next
-        ? `Faltam ${fmtNumber(next.minVolume - volume)} ${data.unitLabel} para o próximo desconto!`
-        : "Melhor faixa da tabela atingida.";
-    }
     if (pctEl) pctEl.textContent = `${savingsPct.toFixed(1).replace(".", ",")}%`;
     if (colEl) colEl.textContent = fmtMoney(Math.round(collective * 100));
+    if (ticketEl) ticketEl.textContent = fmtMoney(Math.round(ticketSavings * 100));
     if (fill && data.goal) {
       const p = Math.min(100, (volume / data.goal) * 100);
       fill.style.width = `${p}%`;
@@ -135,10 +180,12 @@
     if (goalMeta) {
       goalMeta.textContent = `Meta inicial: ${fmtNumber(data.goal)} ${data.unitLabel}`;
     }
-    if (demand) demand.textContent = fmtLiters(volume, data.unitLabel).replace(
-      ` ${data.unitLabel}`,
-      ` ${data.unit}`
-    );
+    if (demand) {
+      demand.textContent = fmtLiters(volume, data.unitLabel).replace(
+        ` ${data.unitLabel}`,
+        ` ${data.unit}`
+      );
+    }
     if (establishments) {
       establishments.textContent = fmtNumber(data.establishments);
     }
@@ -148,42 +195,50 @@
 
   function wireLanding(data) {
     document.title = `${data.brand} — ${data.title}`;
+
     const brand = document.querySelector("[data-brand]");
-    const banner = document.querySelector("[data-banner]");
+    const brandDisplay = document.querySelector("[data-brand-display]");
     const title = document.querySelector("[data-title]");
     const subtitle = document.querySelector("[data-subtitle]");
-    const tagline = document.querySelector("[data-tagline]");
     const img = document.querySelector("[data-product-image]");
-    const refPrice = document.querySelector("[data-price-ref]");
-    const cta = document.querySelectorAll("[data-cta]");
-    const disclaimer = document.querySelector("[data-disclaimer]");
     const countdownLabel = document.querySelector("[data-countdown-label]");
 
-    if (brand) brand.innerHTML = `${data.brand.replace(/want$/i, '<span>want</span>')}`;
-    if (banner) banner.textContent = data.banner;
+    if (brand) brand.innerHTML = brandHtml(data.brand);
+    if (brandDisplay) brandDisplay.innerHTML = brandHtml(data.brand);
     if (title) title.textContent = data.title;
     if (subtitle) subtitle.textContent = data.subtitle;
-    if (tagline) tagline.textContent = data.tagline;
     if (img) {
       img.src = data.productImage;
       img.alt = data.title;
     }
-    if (refPrice) {
-      refPrice.textContent = `${fmtMoney(data.referencePriceCents)} / ${data.unit === "L" ? "litro" : "un"}`;
-    }
-    cta.forEach((el) => {
-      if (el.tagName === "A" || el.tagName === "BUTTON") {
-        if (el.dataset.role === "join") el.textContent = data.cta.toUpperCase();
+
+    const refText = `${fmtMoney(data.referencePriceCents)} / ${data.unit === "L" ? "litro" : "un"}`;
+    setTextAll("[data-price-ref]", refText);
+    setTextAll("[data-price-ref-secondary]", refText);
+
+    document.querySelectorAll("[data-cta]").forEach((el) => {
+      if ((el.tagName === "A" || el.tagName === "BUTTON") && el.dataset.role === "join") {
+        el.textContent = data.cta.toUpperCase();
       }
     });
-    if (disclaimer) {
-      disclaimer.textContent = data.disclaimer || "";
-      disclaimer.hidden = !data.disclaimer;
-    }
+
     if (countdownLabel) countdownLabel.textContent = data.countdownLabel;
 
+    renderSocialProof(document.querySelector("[data-social-proof]"), data.socialProof);
+    renderRules(document.querySelector("[data-rules]"), data.rules);
+
     let volume = data.volume;
-    updateEconomics(data, volume);
+    let ticketLiters = data.typicalOrderLiters || 80;
+    const ticketInput = document.querySelector("[data-ticket-liters]");
+    if (ticketInput) {
+      ticketInput.value = String(ticketLiters);
+      ticketInput.addEventListener("input", () => {
+        ticketLiters = Number(ticketInput.value) || ticketLiters;
+        updateEconomics(data, volume, ticketLiters);
+      });
+    }
+
+    updateEconomics(data, volume, ticketLiters);
     renderCountdown(document.querySelector("[data-countdown]"), data.closesAt);
 
     const slider = document.querySelector("[data-sim-slider]");
@@ -194,12 +249,11 @@
       slider.value = String(volume);
       slider.addEventListener("input", () => {
         volume = Number(slider.value);
-        updateEconomics(data, volume);
+        updateEconomics(data, volume, ticketLiters);
       });
     }
 
-    const joinLinks = document.querySelectorAll("[data-join-href]");
-    joinLinks.forEach((a) => {
+    document.querySelectorAll("[data-join-href]").forEach((a) => {
       const url = new URL("participar.html", location.href);
       if (ref) url.searchParams.set("ref", ref);
       a.href = url.pathname.split("/").pop() + url.search;
@@ -261,13 +315,23 @@
       .replace(/(\d{5})(\d)/, "$1-$2");
   }
 
+  function setFormStep(step) {
+    document.querySelectorAll("[data-step]").forEach((panel) => {
+      panel.hidden = panel.dataset.step !== String(step);
+    });
+    document.querySelectorAll("[data-step-indicator]").forEach((el) => {
+      el.classList.toggle("is-on", el.dataset.stepIndicator === String(step));
+    });
+  }
+
   function wireForm(data) {
     document.title = `Participar — ${data.title}`;
     const title = document.querySelector("[data-title]");
     const lead = document.querySelector("[data-lead]");
     if (title) title.textContent = data.cta;
     if (lead) {
-      lead.textContent = `Campanha: ${data.title}. Informe quanto pretende comprar e até que preço.`;
+      lead.textContent =
+        "Passo 1: WhatsApp e quantidade. Depois, dados do estabelecimento.";
     }
 
     const form = document.querySelector("#intent-form");
@@ -283,6 +347,32 @@
       phone.value = maskPhone(phone.value);
     });
 
+    setFormStep(1);
+
+    document.querySelector("[data-next-step]")?.addEventListener("click", () => {
+      const name = form.name.value.trim();
+      const whatsapp = onlyDigits(form.whatsapp.value);
+      const quantity = Number(form.quantity.value);
+      if (!name) {
+        showToast("Informe seu nome.");
+        return;
+      }
+      if (whatsapp.length < 10) {
+        showToast("Informe um WhatsApp válido.");
+        return;
+      }
+      if (!quantity || quantity <= 0) {
+        showToast("Informe a quantidade desejada.");
+        return;
+      }
+      setFormStep(2);
+      form.cnpj?.focus();
+    });
+
+    document.querySelector("[data-prev-step]")?.addEventListener("click", () => {
+      setFormStep(1);
+    });
+
     const embed = data.googleForm?.embedUrl;
     const embedWrap = document.querySelector("[data-embed]");
     if (embed && embedWrap) {
@@ -290,6 +380,7 @@
       const iframe = embedWrap.querySelector("iframe");
       if (iframe) iframe.src = embed;
       if (form) form.hidden = true;
+      document.querySelector("[data-form-steps]")?.setAttribute("hidden", "");
     }
 
     const waFallback = document.querySelector("[data-wa-fallback]");
@@ -312,16 +403,22 @@
         ref: form.ref.value.trim(),
       };
 
-      if (payload.cnpj.length !== 14) {
-        showToast("Informe um CNPJ com 14 dígitos.");
-        return;
-      }
       if (payload.whatsapp.length < 10) {
         showToast("Informe um WhatsApp válido.");
+        setFormStep(1);
         return;
       }
       if (!payload.quantity || Number(payload.quantity) <= 0) {
         showToast("Informe a quantidade desejada.");
+        setFormStep(1);
+        return;
+      }
+      if (payload.cnpj.length !== 14) {
+        showToast("Informe um CNPJ com 14 dígitos.");
+        return;
+      }
+      if (!payload.establishment || !payload.city || !payload.neighborhood) {
+        showToast("Complete os dados do estabelecimento.");
         return;
       }
 
@@ -333,9 +430,10 @@
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload),
         }).catch(() => {});
-        showToast("Intenção enviada. Já está na planilha.");
+        showToast("Intenção enviada. Em breve falamos no WhatsApp.");
         form.reset();
         if (refInput) refInput.value = ref;
+        setFormStep(1);
         return;
       }
 
@@ -362,9 +460,10 @@
         fetch(action, { method: "POST", mode: "no-cors", body: fd }).catch(
           () => {}
         );
-        showToast("Intenção enviada. Já está na planilha.");
+        showToast("Intenção enviada. Em breve falamos no WhatsApp.");
         form.reset();
         if (refInput) refInput.value = ref;
+        setFormStep(1);
         return;
       }
 
@@ -386,7 +485,7 @@
         .join("\n");
 
       window.open(whatsappUrl(data.whatsapp.number, msg), "_blank");
-      showToast("Abrindo WhatsApp com seus dados. Configure o Google Form no campaign.json para gravar na planilha.");
+      showToast("Abrindo WhatsApp com seus dados.");
     });
   }
 
