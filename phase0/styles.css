@@ -114,6 +114,10 @@ a {
   padding: 8px 0 0;
 }
 
+.hero-grid {
+  display: grid;
+}
+
 .hero-copy {
   margin: 0 20px 18px;
 }
@@ -925,55 +929,75 @@ footer.site {
   }
 
   .shell {
-    width: min(980px, 100%);
-    padding: 12px 0 64px;
+    width: min(1080px, 100%);
+    padding: 12px 0 72px;
   }
 
   .topbar {
-    padding-inline: 24px;
+    padding-inline: 32px;
   }
 
   .section {
-    padding-inline: 24px;
+    padding-inline: 32px;
+    max-width: none;
   }
 
-  .hero-main {
-    display: grid;
-    grid-template-columns: 0.95fr 1.05fr;
-    gap: 28px;
-    align-items: end;
-    margin-bottom: 18px;
+  .section-pricing,
+  .section-proof,
+  .section-cta {
+    max-width: 720px;
+  }
+
+  .hero {
+    padding: 12px 32px 8px;
+  }
+
+  .hero-grid {
+    grid-template-columns: minmax(320px, 0.92fr) minmax(360px, 1.08fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 36px;
+    row-gap: 20px;
+    align-items: start;
   }
 
   .hero-copy {
-    margin: 0 0 0 24px;
-    padding-bottom: 8px;
-  }
-
-  .hero h1 {
-    font-size: 3.1rem;
-  }
-
-  .hero .lead {
-    max-width: 36ch;
-    font-size: 1.05rem;
-  }
-
-  .hero-visual {
-    margin: 0 24px 0 0;
-    border-radius: 24px;
-    min-height: 360px;
-  }
-
-  .hero-visual img {
-    height: 360px;
-    min-height: 360px;
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
+    padding-top: 12px;
   }
 
   .hero-actions {
-    margin-inline: 24px;
-    grid-template-columns: 1.2fr 0.8fr;
-    align-items: stretch;
+    grid-column: 1;
+    grid-row: 2;
+    margin: 0;
+    gap: 14px;
+    align-self: end;
+  }
+
+  .hero-visual {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin: 0;
+    border-radius: 28px;
+    min-height: 100%;
+    height: 100%;
+    align-self: stretch;
+  }
+
+  .hero-visual img {
+    height: 100%;
+    min-height: 460px;
+    object-fit: cover;
+  }
+
+  .hero h1 {
+    font-size: 3.2rem;
+  }
+
+  .hero .lead {
+    max-width: 34ch;
+    font-size: 1.05rem;
   }
 
   .hero-offer {
@@ -981,8 +1005,7 @@ footer.site {
   }
 
   .cta-hero {
-    max-width: none;
-    align-content: center;
+    max-width: 360px;
   }
 
   .sticky-cta {
@@ -992,21 +1015,29 @@ footer.site {
   .desktop-split {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 28px;
+    gap: 36px;
     align-items: start;
   }
 
   .steps {
+    display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 0 28px;
+    gap: 16px 28px;
   }
 
   .steps li {
-    border-bottom: 1px solid var(--line);
+    padding: 16px 0 0;
+    border-bottom: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .steps li:nth-child(-n + 2) {
+    padding-top: 0;
+    border-top: 0;
   }
 
   .form-card {
     margin-inline: auto;
-    width: min(520px, calc(100% - 48px));
+    width: min(520px, calc(100% - 64px));
   }
 }
